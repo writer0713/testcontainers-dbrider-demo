@@ -1,0 +1,37 @@
+spring:
+  # ---------------------------------------------------------------------------
+  # Testcontainers JDBC URL 방식.
+  # 커넥션이 처음 열릴 때 org.testcontainers.jdbc.ContainerDatabaseDriver 가
+  # jdbc:tc: 접두사를 가로채 MySQL 컨테이너를 자동으로 띄운다. (@Container 코드 불필요)
+  # ---------------------------------------------------------------------------
+  datasource:
+    # jdbc:tc:mysql:<이미지태그>://<무시됨>/<db명>?<옵션>
+    # ★ Spring Boot 는 최상위 spring.datasource.url 을 읽어 드라이버/URL 을 판별한다.
+    #   (hikari.jdbc-url 에만 두면 "Failed to determine suitable jdbc url" 로 실패)
+    url: jdbc:tc:mysql:8.0.31://localhost/shop?TC_MY_CNF=mysql_conf_override
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    username: shop
+    password: shop
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      # ① 엔티티로부터 전체 테이블을 먼저 생성
+      ddl-auto: create
+    # ★ SQL 초기화(schema-test.sql)를 JPA DDL "뒤"로 미룬다. 이게 없으면 순서가 꼬인다.
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc.time_zone: Asia/Seoul
+  sql:
+    init:
+      mode: always
+      # ② JPA 가 만든 스키마 위에 실제 운영 DDL 을 덮어쓴다.
+      schema-locations: classpath:/schema-test.sql
+
+logging:
+  level:
+    org.hibernate.SQL: info
+    org.springframework.jdbc.datasource.init.ScriptUtils: info

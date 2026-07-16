@@ -1,0 +1,17 @@
+# key = 테이블명, 아래 리스트 = 각 row. 컬럼명은 DB 실제 컬럼명(snake_case) 기준.
+member:
+  - id: 1001
+    email: "alice@example.com"
+    name: "앨리스"
+    status: "ACTIVE"
+    created_at: "2026-01-01 00:00:00"
+  - id: 1002
+    email: "bob@example.com"
+    name: "밥"
+    status: "DORMANT"
+    created_at: "2026-01-02 00:00:00"
+  - id: 1003
+    email: "carol@example.com"
+    name: "캐롤"
+    status: "DORMANT"
+    created_at: "2026-01-03 00:00:00"
